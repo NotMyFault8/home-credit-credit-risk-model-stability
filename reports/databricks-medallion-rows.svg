@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" role="img" aria-labelledby="t d">
+<title id="t">Databricks medallion run 631de2e0c382: rows by layer</title>
+<desc id="d">Bronze and Silver: previous 14,075,487; person 2,973,991; base 1,526,659; static 1,526,659; bureau 85,791. Gold application_features: 1,526,659 rows, 40 columns.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bg { fill: #ffffff; }
+  .s { fill: #257de0; } .g { fill: #f47230; }
+  .grid { stroke: #e7e7e7; stroke-width: 1; } .axis { stroke: #c2c2c2; stroke-width: 1; }
+  .h1 { fill: #191919; font-size: 17px; font-weight: 600; }
+  .sub, .tick, .leg, .note { fill: #666666; font-size: 12.5px; }
+  .tick { font-variant-numeric: tabular-nums; font-size: 12px; }
+  .group { fill: #191919; font-size: 12.5px; font-weight: 600; }
+  .cat { fill: #191919; font-size: 13px; }
+  .val { fill: #191919; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919; }
+    .s { fill: #338ced; } .g { fill: #e76624; }
+    .grid { stroke: #303030; } .axis { stroke: #474747; }
+    .h1, .group, .cat, .val { fill: #efefef; }
+    .sub, .tick, .leg, .note { fill: #9c9c9c; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="382" rx="8"/>
+<text class="h1" x="24" y="32">Databricks medallion run 631de2e0c382: rows by layer</text>
+<text class="sub" x="24" y="52">Unity Catalog Delta tables on serverless compute, Home Credit training data</text>
+<rect class="s" x="24" y="65" width="12" height="12" rx="2"/><text class="leg" x="42" y="75">Source rows in Bronze and Silver (identical counts)</text><rect class="g" x="372" y="65" width="12" height="12" rx="2"/><text class="leg" x="390" y="75">Gold rows (one per application)</text>
+<line class="grid" x1="196.0" y1="106" x2="196.0" y2="322"/><text class="tick" x="196.0" y="338" text-anchor="middle">0</text><line class="grid" x1="344.0" y1="106" x2="344.0" y2="322"/><text class="tick" x="344.0" y="338" text-anchor="middle">5M</text><line class="grid" x1="492.0" y1="106" x2="492.0" y2="322"/><text class="tick" x="492.0" y="338" text-anchor="middle">10M</text><line class="grid" x1="640.0" y1="106" x2="640.0" y2="322"/><text class="tick" x="640.0" y="338" text-anchor="middle">15M</text><line class="axis" x1="196" y1="106" x2="196" y2="322"/><text class="group" x="184" y="100" text-anchor="end">Bronze → Silver</text><text class="group" x="184" y="284" text-anchor="end">Gold</text><g><title>previous: 14,075,487 rows</title><path class="s" d="M196.0,114 H608.6 Q612.6,114 612.6,118 V132 Q612.6,136 608.6,136 H196.0 Z"/></g><text class="cat" x="184" y="129.5" text-anchor="end">previous</text><text class="val" x="620.6" y="129.5">14,075,487</text><g><title>person: 2,973,991 rows</title><path class="s" d="M196.0,146 H280.0 Q284.0,146 284.0,150 V164 Q284.0,168 280.0,168 H196.0 Z"/></g><text class="cat" x="184" y="161.5" text-anchor="end">person</text><text class="val" x="292.0" y="161.5">2,973,991</text><g><title>base: 1,526,659 rows</title><path class="s" d="M196.0,178 H237.2 Q241.2,178 241.2,182 V196 Q241.2,200 237.2,200 H196.0 Z"/></g><text class="cat" x="184" y="193.5" text-anchor="end">base</text><text class="val" x="249.2" y="193.5">1,526,659</text><g><title>static: 1,526,659 rows</title><path class="s" d="M196.0,210 H237.2 Q241.2,210 241.2,214 V228 Q241.2,232 237.2,232 H196.0 Z"/></g><text class="cat" x="184" y="225.5" text-anchor="end">static</text><text class="val" x="249.2" y="225.5">1,526,659</text><g><title>bureau: 85,791 rows</title><rect class="s" x="196.0" y="242" width="2.5" height="22"/></g><text class="cat" x="184" y="257.5" text-anchor="end">bureau</text><text class="val" x="206.5" y="257.5">85,791</text><g><title>gold.application_features: 1,526,659 rows</title><path class="g" d="M196.0,292 H237.2 Q241.2,292 241.2,296 V310 Q241.2,314 237.2,314 H196.0 Z"/></g><text class="cat" x="184" y="307.5" text-anchor="end">gold.application_features</text><text class="val" x="249.2" y="307.5">1,526,659</text>
+<text class="note" x="24" y="366">Parity sample (case_id % 20 = 0): 76,333 rows × 40 columns, same columns and values as the local pandas Gold.</text>
+</svg>

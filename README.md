@@ -85,6 +85,21 @@ The archived validation-extension run processes **1,526,659 applications** acros
 
 These are recorded **raw-score, retrospective holdout** metrics from the local Python pipeline. Model and calibrator selection use development periods. See the [dataset summary](reports/competition-extension/dataset-summary.json), [evaluation JSON](reports/competition-extension/evaluation.json), and [validation report](reports/competition-extension/MODEL_VALIDATION_REPORT.md) for sample definitions, calibration comparisons, and segment results.
 
+## Databricks run on the competition data
+
+![Rows by layer in Databricks run 631de2e0c382](reports/databricks-medallion-rows.svg)
+
+The five Kaggle training sources were uploaded to the landing volume and the notebooks were run in order on Databricks Free Edition serverless compute, catalog `hc_credit`. Silver and Gold read the snapshots pinned by Bronze run `631de2e0c382`.
+
+| Notebook | Recorded result |
+|---|---|
+| `01_bronze` | Five source snapshots appended, 20,188,587 rows in total |
+| `02_silver` | Key, orphan and target checks passed; every source kept its Bronze row count; manifest recorded with data version `640fc3d8661422ac` |
+| `03_gold` | `hc_credit.gold.application_features`: 1,526,659 applications × 40 columns, one row per `case_id` |
+| `04_parity_check` | `case_id % 20 == 0` sample of 76,333 rows: same columns and values as the local pandas Gold |
+
+The Spark Gold table orders 35 of its 40 columns differently from the local pandas Gold. Scoring selects features by name, so the parity check aligns column order before comparing values; missing or extra columns still fail the check.
+
 ## Verification
 
 The [verified CI run](https://github.com/NotMyFault8/home-credit-credit-risk-model-stability/actions/runs/47922815120) at commit `fef500a` passed the following checks:
@@ -99,7 +114,7 @@ The [verified CI run](https://github.com/NotMyFault8/home-credit-credit-risk-mod
 | Release verification | API/batch parity, fallback parity, incremental/full equivalence, distinct-version rollback, and audited failure passed |
 | Docker | Image build and the synthetic workflow inside the container passed |
 
-Separately, `00_setup` completed **all four code cells successfully** on Databricks Free Edition serverless compute with catalog `hc_validation`, creating the schemas, landing volume, and pipeline metadata tables.
+Separately, `00_setup` through `04_parity_check` completed on Databricks Free Edition serverless compute with catalog `hc_credit`; see [Databricks run on the competition data](#databricks-run-on-the-competition-data).
 
 To reproduce the full local suite, install **Java 17** and the Spark extra:
 
