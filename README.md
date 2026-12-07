@@ -14,6 +14,7 @@ Built around the [Home Credit — Credit Risk Model Stability competition](https
 | Understand the design | [Architecture](docs/architecture.md) |
 | Inspect measured results and limitations | [Results](reports/RESULTS.md) · [Validation report](reports/MODEL_VALIDATION_REPORT.md) · [Model card](docs/model-card.md) |
 | Read the generated charts and metric tables | [Reporting guide](reports/REPORTING.md) |
+| Run the Spark / Delta data pipeline | [Databricks guide](databricks/README.md) |
 | Use the competition data | [Data guide](docs/data-dictionary.md) |
 | Recover a run or roll back models | [Runbook](docs/runbook.md) |
 | Review what was verified | [Acceptance evidence](docs/acceptance.md) |

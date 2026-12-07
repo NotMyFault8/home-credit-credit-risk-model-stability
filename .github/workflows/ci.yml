@@ -11,8 +11,13 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: pip install -e '.[dev]'
-      - run: ruff check src tests scripts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -e '.[dev,spark]'
+      - run: python -c "import pyspark; assert pyspark.__version__ == '3.5.3'"
+      - run: ruff check src tests scripts databricks/hc_lakehouse.py databricks/hc_contracts.py databricks/export_reference.py
       - run: pytest -q
       - run: home-credit demo --output artifacts/ci
       - run: docker build -t home-credit-ci .
