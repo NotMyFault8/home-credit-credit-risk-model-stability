@@ -1,6 +1,7 @@
 """Measure API parity, outage fallback, failures, backfill, and real rollback."""
 
 import argparse
+import hashlib
 import json
 import shutil
 import tempfile
@@ -67,7 +68,21 @@ def verify(root):
             shutil.copytree(copy / version, copy / name)
             model = joblib.load(copy / name / "model.joblib")
             model["version"] = name
+            # This disposable clone keeps the fitted model and calibrator together.
+            # Rebind its protocol when assigning the drill's distinct version.
+            if model.get("calibration") is not None:
+                protocol = dict(model["calibration"])
+                protocol["model_version"] = name
+                protocol.pop("version", None)
+                protocol["version"] = hashlib.sha256(
+                    json.dumps(protocol, sort_keys=True).encode()
+                ).hexdigest()[:16]
+                model["calibration"] = protocol
             joblib.dump(model, copy / name / "model.joblib")
+            write_json(
+                copy / name / "metadata.json",
+                {k: v for k, v in model.items() if k not in {"pipeline", "calibrator"}},
+            )
             alternate[mode] = name
         activate(copy, alternate)
         assert load_active(copy)["version"] == alternate["full"]

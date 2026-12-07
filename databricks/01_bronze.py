@@ -10,7 +10,7 @@
 
 # COMMAND ----------
 
-dbutils.widgets.text("catalog", "home_credit")
+dbutils.widgets.text("catalog", "hc_credit")
 dbutils.widgets.text("config_path", "../configs/kaggle.yaml")
 dbutils.widgets.text("data_root", "")
 dbutils.widgets.text("run_id", "")

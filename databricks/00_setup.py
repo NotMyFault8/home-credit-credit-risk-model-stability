@@ -6,15 +6,15 @@
 # MAGIC
 # MAGIC | Object | Purpose |
 # MAGIC |---|---|
-# MAGIC | `home_credit.raw.landing` (volume) | Kaggle Parquet files exactly as downloaded |
-# MAGIC | `home_credit.bronze.*` | Append-only, content-addressed snapshots |
-# MAGIC | `home_credit.silver.*` | Validated, typed source tables (one per source) |
-# MAGIC | `home_credit.gold.application_features` | One row per `case_id`, model-ready |
-# MAGIC | `home_credit.ops.*` | Snapshot log, data manifests, pipeline run history |
+# MAGIC | `hc_credit.raw.landing` (volume) | Kaggle Parquet files exactly as downloaded |
+# MAGIC | `hc_credit.bronze.*` | Append-only, content-addressed snapshots |
+# MAGIC | `hc_credit.silver.*` | Validated, typed source tables (one per source) |
+# MAGIC | `hc_credit.gold.application_features` | One row per `case_id`, model-ready |
+# MAGIC | `hc_credit.ops.*` | Snapshot log, data manifests, pipeline run history |
 
 # COMMAND ----------
 
-dbutils.widgets.text("catalog", "home_credit")
+dbutils.widgets.text("catalog", "hc_credit")
 import re
 
 CATALOG = dbutils.widgets.get("catalog")
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS {CATALOG}.ops.bronze_runs (
 
 # MAGIC %md
 # MAGIC Next: upload the six Kaggle files listed in `docs/data-dictionary.md` to
-# MAGIC `/Volumes/home_credit/raw/landing/parquet_files/train/`, keeping that folder layout.
+# MAGIC `/Volumes/hc_credit/raw/landing/parquet_files/train/`, keeping that folder layout.
 
 # COMMAND ----------
 

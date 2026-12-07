@@ -10,15 +10,15 @@
 # MAGIC   gold_reference_sample.parquet --modulus 20
 # MAGIC ```
 # MAGIC
-# MAGIC Upload it to `/Volumes/home_credit/raw/landing/reference/`, then run this notebook.
+# MAGIC Upload it to `/Volumes/hc_credit/raw/landing/reference/`, then run this notebook.
 # MAGIC The same `case_id % 20 == 0` sample is pulled from the Delta table and compared column by column
 # MAGIC (same columns, same order, same rows, numbers equal within 1e-6).
 
 # COMMAND ----------
 
-dbutils.widgets.text("catalog", "home_credit")
+dbutils.widgets.text("catalog", "hc_credit")
 dbutils.widgets.text(
-    "reference_path", "/Volumes/home_credit/raw/landing/reference/gold_reference_sample.parquet"
+    "reference_path", "/Volumes/hc_credit/raw/landing/reference/gold_reference_sample.parquet"
 )
 dbutils.widgets.text("modulus", "20")
 

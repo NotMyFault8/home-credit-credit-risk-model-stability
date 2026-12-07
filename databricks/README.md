@@ -4,7 +4,7 @@ A PySpark port of the Bronze → Silver → Gold layer in `src/home_credit/data.
 
 ```mermaid
 flowchart LR
-  V["/Volumes/home_credit/raw/landing<br/>Kaggle Parquet"] --> B["bronze.&lt;source&gt;<br/>append-only snapshots"]
+  V["/Volumes/hc_credit/raw/landing<br/>Kaggle Parquet"] --> B["bronze.&lt;source&gt;<br/>append-only snapshots"]
   B --> S["silver.&lt;source&gt;<br/>contract-checked, typed"]
   S --> G["gold.application_features<br/>1 row per case_id"]
   B & S & G --> O["ops.bronze_runs · ops.bronze_snapshots · ops.manifests · ops.pipeline_runs"]
@@ -35,10 +35,12 @@ flowchart LR
 
 1. In Databricks: **Workspace → Create → Git folder** and paste this repository's URL.
 2. Open `databricks/00_setup.py`, attach serverless compute, **Run all**. The notebook environment must include PyYAML; if absent, install `pyyaml` in that environment before running Bronze.
-3. Upload the six Kaggle files from `docs/data-dictionary.md` to `/Volumes/home_credit/raw/landing/parquet_files/train/`.
+3. Upload the six Kaggle files from `docs/data-dictionary.md` to `/Volumes/hc_credit/raw/landing/parquet_files/train/`.
 4. Run `01_bronze`; copy its printed `run_id` into the `run_id` widget of `02_silver` and `03_gold`, then run those notebooks in order. A blank run ID is rejected. Each new Bronze execution needs a new run ID. The bundle passes one shared ID automatically.
-5. Optional: run `export_reference.py` locally, upload the output to `/Volumes/home_credit/raw/landing/reference/`, run `04_parity_check`.
+5. Optional: run `export_reference.py` locally, upload the output to `/Volumes/hc_credit/raw/landing/reference/`, run `04_parity_check`.
 6. Optional: `databricks bundle deploy && databricks bundle run medallion` to run the three layers as one job.
+
+The default catalog is `hc_credit`. In the validated Free Edition workspace, `home_credit` is rejected with a user home catalog naming conflict. For a custom catalog, set the same `catalog` parameter in every notebook and pass `--var catalog=<name>` when deploying the bundle. Replace `hc_credit` in the upload paths in this guide with that name.
 
 Run one writer at a time per catalog (including manual runs). The bundle limits its own concurrency to one, but cannot exclude manual writers.
 
@@ -62,6 +64,6 @@ import sys
 sys.path.insert(0, "/Workspace/<path-to-repo>/databricks")
 import hc_lakehouse as hl
 
-gold = hl.to_training_frame(spark.table("home_credit.gold.application_features"))
+gold = hl.to_training_frame(spark.table("hc_credit.gold.application_features"))
 # gold now has the same columns and dtypes as artifacts/competition/data/gold.parquet
 ```
