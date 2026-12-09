@@ -98,6 +98,8 @@ The [cutoff table](reports/competition/cutoff_table.md) ([CSV](reports/competiti
 | ≤ 0.05 | 87.13% | 1.42% |
 | ≤ 1 (approve all) | 100.00% | 2.27% |
 
+At a 0.03 cutoff, approving 72% of applications halves the bad rate (2.27% → 1.06%) and rejects 66% of defaults.
+
 These are descriptive retrospective figures, not a recommended lending policy. Regenerate them with:
 
 ```bash
