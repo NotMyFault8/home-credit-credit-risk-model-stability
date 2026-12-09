@@ -16,6 +16,7 @@ Built around the [Home Credit — Credit Risk Model Stability competition](https
 | Understand the design | [Architecture](docs/architecture.md) |
 | Inspect measured results and limitations | [Results](reports/RESULTS.md) · [Validation report](reports/MODEL_VALIDATION_REPORT.md) · [Model card](docs/model-card.md) |
 | Read the generated charts and metric tables | [Reporting guide](reports/REPORTING.md) |
+| See approval rate and bad rate at score cutoffs | [Cutoff table](reports/competition/cutoff_table.md) · [Section below](#score-cutoff-table) |
 | Run the Spark / Delta data pipeline | [Databricks guide](databricks/README.md) |
 | Reproduce the automated checks | [Verification](#verification) |
 | Use the competition data | [Data guide](docs/data-dictionary.md) |
@@ -84,6 +85,24 @@ The archived validation-extension run processes **1,526,659 applications** acros
 | Internal sources, excluding configured external bureau features | 0.764634 | 0.529267 | 0.516981 |
 
 These are recorded **raw-score, retrospective holdout** metrics from the local Python pipeline. Model and calibrator selection use development periods. See the [dataset summary](reports/competition-extension/dataset-summary.json), [evaluation JSON](reports/competition-extension/evaluation.json), and [validation report](reports/competition-extension/MODEL_VALIDATION_REPORT.md) for sample definitions, calibration comparisons, and segment results.
+
+### Score cutoff table
+
+The [cutoff table](reports/competition/cutoff_table.md) ([CSV](reports/competition/cutoff_table.csv)) lists approval rate and bad rate at fixed score thresholds for both model modes. It approves an application when its score is at or below the cutoff, and reports bad rate as the observed default rate among approved applications. It uses the October 24 run's raw, uncalibrated scores on the Week 88–91 holdout.
+
+| Full-source cutoff | Approval rate | Bad rate |
+|---:|---:|---:|
+| ≤ 0.01 | 11.14% | 0.31% |
+| ≤ 0.02 | 56.10% | 0.76% |
+| ≤ 0.03 | 71.91% | 1.06% |
+| ≤ 0.05 | 87.13% | 1.42% |
+| ≤ 1 (approve all) | 100.00% | 2.27% |
+
+These are descriptive retrospective figures, not a recommended lending policy. Regenerate them with:
+
+```bash
+python scripts/cutoff_table.py artifacts/competition/predictions.parquet reports/competition
+```
 
 ## Databricks run on the competition data
 

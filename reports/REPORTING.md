@@ -32,4 +32,20 @@ Each new run also writes `MODEL_VALIDATION_REPORT.md`, `validation-calibration.s
 
 The October 31 real-data extension evidence is published separately under [`competition-extension/`](competition-extension/) so the original October 24 aggregate artifacts remain intact.
 
+## Cutoff table
+
+[`competition/cutoff_table.md`](competition/cutoff_table.md) and [`competition/cutoff_table.csv`](competition/cutoff_table.csv) list approval rate and bad rate at fixed score thresholds for the full-source and internal-fallback models. The pipeline does not write these files. [`scripts/cutoff_table.py`](../scripts/cutoff_table.py) generates them separately from the October 24 run's predictions:
+
+```bash
+python scripts/cutoff_table.py artifacts/competition/predictions.parquet reports/competition
+```
+
+- **Rule:** an application is approved when its score is at or below the cutoff.
+- **Approval rate:** approved applications divided by all holdout applications in that model mode.
+- **Bad rate:** observed default rate among approved applications. An empty cell means no applications were approved.
+- **Scope:** Week 88–91 holdout and raw, uncalibrated scores. A cutoff on calibrated scores would give a different approval rate for the same value.
+- **Cutoffs:** a fixed probability grid from 0.01 to 0.20, plus 1.0 (approve all). The grid was set in advance and is not derived from holdout quantiles.
+
+Columns in the CSV: `mode`, `model_version`, `score_cutoff`, `applications`, `approved`, `approval_rate`, `approved_bads`, `bad_rate`. Rates are fractions from 0 to 1. The figures are descriptive and retrospective, not a recommended lending policy.
+
 See [measured results](RESULTS.md) for real-data values and limitations, and [the data guide](../docs/data-dictionary.md) for table grain and definitions.
